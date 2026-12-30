@@ -1,0 +1,66 @@
+{% extends 'userindex.html' %}
+{% block content %}
+
+<div class="container py-5">
+
+    <a href="javascript:history.back()" class="btn btn-secondary mb-4">
+        Go Back
+    </a>
+
+    <h2 class="text-center mb-5">
+        Available Rooms in {{ hostel.name }}
+    </h2>
+
+    {% if rooms %}
+    <div class="row g-4">
+
+        {% for room in rooms %}
+        <div class="col-lg-4 col-md-6">
+
+            <div class="card shadow border-0 rounded-4 p-4 h-100 text-center">
+
+                <h4 class="fw-bold mb-3">
+                    Room {{ room.room_number }}
+                </h4>
+
+                <p>
+                    <strong>Type:</strong> {{ room.room_type }}
+                </p>
+
+                <p>
+                    <strong>Capacity:</strong> {{ room.capacity }}
+                </p>
+
+                <p>
+                    <strong>Available Beds:</strong>
+                    <span class="badge bg-success">
+                        {{ room.available_beds }}
+                    </span>
+                </p>
+
+                {% if room.available_beds > 0 %}
+                <a href="{% url 'book_room' hostel.id room.id %}" class="btn btn-primary rounded-pill px-4 mt-3">
+                    Book This Room
+                </a>
+                {% else %}
+                <button class="btn btn-danger rounded-pill px-4 mt-3" disabled>
+                    Full
+                </button>
+                {% endif %}
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+    <div class="text-center">
+        <h5>No rooms available currently.</h5>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

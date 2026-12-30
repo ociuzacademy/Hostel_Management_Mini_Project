@@ -1,0 +1,38 @@
+{% extends "hostelindex.html" %}
+{% block content %}
+
+<div class="container py-5">
+
+    <h3 class="text-center mb-4">Resolve Complaint</h3>
+
+    <div class="card shadow p-4">
+
+        <p><strong>Student:</strong> {{ complaint.user.name }}</p>
+        <p><strong>Subject:</strong> {{ complaint.subject }}</p>
+        <p><strong>Message:</strong> {{ complaint.message }}</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Response</label>
+                <textarea name="response"
+                          class="form-control"
+                          rows="4"
+                          required></textarea>
+            </div>
+
+            <div class="text-center">
+                <button type="submit"
+                        class="btn btn-success px-4 rounded-pill">
+                    Mark as Resolved
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

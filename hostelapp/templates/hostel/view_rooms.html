@@ -1,0 +1,89 @@
+{% extends 'hostelindex.html' %}
+{% block content %}
+
+<div class="container position-relative wow fadeInUp" data-wow-delay="0.1s" style="margin-top: 3rem;">
+
+    <!-- Back Button -->
+    <a href="javascript:history.back()" class="btn btn-secondary mb-3">Go Back</a>
+
+    <!-- Header Section -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold">Room List</h3>
+        <a href="{% url 'add_room' %}" class="btn btn-success">
+            + Add New Room
+        </a>
+    </div>
+
+    <!-- Table Section -->
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover text-center align-middle shadow-sm">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Room Number</th>
+                    <th>Room Type</th>
+                    <th>Total Capacity</th>
+                    <th>Available Beds</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for room in rooms %}
+                <tr>
+                    <!-- Room Number -->
+                    <td class="fw-semibold">{{ room.room_number }}</td>
+
+                    <!-- Room Type -->
+                    <td>{{ room.room_type }}</td>
+
+                    <!-- Capacity -->
+                    <td>{{ room.capacity }}</td>
+
+                    <!-- Available Beds -->
+                    <td>{{ room.available_beds }}</td>
+
+                    <!-- Status -->
+                    <td>
+                        {% if room.available_beds > 0 %}
+                            <span class="badge bg-success">
+                                {{ room.available_beds }} / {{ room.capacity }} Beds Available
+                            </span>
+                        {% else %}
+                            <span class="badge bg-danger">
+                                Full
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <!-- Actions -->
+                    <td>
+                        <a href="{% url 'edit_room' room.id %}"
+                           class="btn btn-warning btn-sm">
+                           Edit
+                        </a>
+
+                        <a href="{% url 'delete_room' room.id %}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Are you sure you want to delete this room?')">
+                           Delete
+                        </a>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-muted">
+                        No rooms added yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

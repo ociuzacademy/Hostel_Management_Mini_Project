@@ -1,0 +1,32 @@
+{% extends 'hostelindex.html' %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="card shadow-sm p-4">
+        <h3 class="mb-4">My Profile</h3>
+
+        <div class="row">
+            <div class="col-md-4 text-center">
+                <img src="{{ hostel.image.url }}" 
+                     class="img-fluid rounded shadow" 
+                     style="height:200px; object-fit:cover;">
+            </div>
+
+            <div class="col-md-8">
+                <p><strong>Name:</strong> {{ hostel.name }}</p>
+                <p><strong>Owner:</strong> {{ hostel.owner_name }}</p>
+                <p><strong>Location:</strong> {{ hostel.location }}</p>
+                <p><strong>Contact:</strong> {{ hostel.contact_number }}</p>
+                <p><strong>Email:</strong> {{ hostel.email }}</p>
+                <p><strong>Description:</strong> {{ hostel.description }}</p>
+
+                <a href="{% url 'hostel_update_profile' %}" 
+                   class="btn btn-primary mt-3">
+                   Update Profile
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

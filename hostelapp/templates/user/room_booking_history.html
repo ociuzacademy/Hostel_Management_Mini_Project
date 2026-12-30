@@ -1,0 +1,103 @@
+{% extends 'userindex.html' %}
+{% block content %}
+
+<div class="container py-5">
+
+    <h2 class="text-center mb-4">My Booking History</h2>
+
+    {% if bookings %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle text-center shadow-sm">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Hostel</th>
+                    <th>Room</th>
+                    <th>Guests</th>
+                    <th>Check-In</th>
+                    <th>Check-Out</th>
+                    <th>Amount</th>
+                    <th>Payment Method</th>
+                    <th>Status</th>
+                    <th>Booked On</th>
+                    <th>Complaint</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking.hostel.name }}</td>
+                    <td>{{ booking.room.room_number }}</td>
+                    <td>{{ booking.num_guests }}</td>
+                    <td>{{ booking.check_in }}</td>
+                    <td>{{ booking.check_out }}</td>
+
+                    <!-- Payment Amount -->
+                    <td>
+                        {% with payment=booking.payment_set.first %}
+                            {% if payment %}
+                                ₹{{ payment.amount }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        {% endwith %}
+                    </td>
+
+                    <!-- Payment Method -->
+                    <td>
+                        {% with payment=booking.payment_set.first %}
+                            {% if payment %}
+                                {{ payment.payment_method }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        {% endwith %}
+                    </td>
+
+                    <!-- Status -->
+                    <td>
+                        {% if booking.status == "Confirmed" %}
+                            <span class="badge bg-success">
+                                Confirmed
+                            </span>
+                        {% elif booking.status == "Pending Payment" %}
+                            <span class="badge bg-warning">
+                                Pending Payment
+                            </span>
+                        {% else %}
+                            <span class="badge bg-secondary">
+                                {{ booking.status }}
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ booking.booking_date|date:"d M Y" }}</td>
+                    <td>
+                        {% if booking.status == "Confirmed" %}
+                        <a href="{% url 'add_complaint' %}?booking_id={{ booking.id }}"
+                            class="btn btn-sm btn-danger rounded-pill">
+                            Raise Complaint
+                        </a>
+                        {% elif booking.status == "Vacated" %}
+                            <span class="text-muted">Closed</span>
+                        {% else %}
+                         -
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    {% else %}
+    <div class="text-center">
+        <h5>No bookings yet.</h5>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

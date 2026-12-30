@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Hostel Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="/static/img/favicon.ico" rel="icon">
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        body {
+            background-color: #f1f4f9;
+        }
+
+        .navbar {
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .summary-card {
+            text-align: center;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            background: white;
+            transition: 0.3s ease;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .summary-card h3 {
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+            transition: 0.3s ease;
+        }
+
+        .card:hover .card-img-top {
+            transform: scale(1.05);
+        }
+
+        .dashboard-header {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .notification-box {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .badge-notification {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔹 NAVBAR -->
+<!-- 🔹 NAVBAR -->
+<div class="container-fluid bg-light">
+    <nav class="navbar navbar-expand-lg navbar-light p-3">
+
+        <a class="navbar-brand text-primary fw-bold" href="#">HM</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+
+            <!-- LEFT SIDE MENU -->
+            <div class="navbar-nav me-auto">
+                <a href="{% url 'hostelindex' %}" class="nav-link">Home</a>
+                <a href="{% url 'view_rooms' %}" class="nav-link">Rooms</a>
+                <a href="{% url 'hostel_view_bookings' %}" class="nav-link">Reservations</a>
+                <a href="{% url 'view_visitor_records' %}" class="nav-link">Visitors</a>
+                <a href="{% url 'hostel_view_complaints' %}" class="nav-link">Complaints</a>
+                <a href="{% url 'hostel_view_feedback' %}" class="nav-link">Feedback</a>
+            </div>
+
+            <!-- RIGHT SIDE SECTION -->
+            <div class="d-flex align-items-center">
+
+                <!-- 🔔 Notification Icon -->
+                <div class="position-relative me-4">
+                    <a href="{% url 'Hostel_view_notifications' %}" class="text-dark">
+                        <i class="fas fa-bell fa-lg"></i>
+                        {% if unread_count > 0 %}
+                            <span class="badge bg-danger position-absolute top-0 start-100 translate-middle rounded-pill">
+                                {{ unread_count }}
+                            </span>
+                        {% endif %}
+                    </a>
+                </div>
+
+                <!-- 👤 Profile Dropdown -->
+                <div class="dropdown me-3">
+                    <a class="btn btn-outline-secondary dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user"></i> My Account
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <a class="dropdown-item" href="{% url 'hostel_profile' %}">
+                                <i class="fas fa-id-card me-2"></i> View Profile
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item" href="{% url 'hostel_update_profile' %}">
+                                <i class="fas fa-edit me-2"></i> Update Profile
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Logout -->
+                <a href="{% url 'login' %}" class="btn btn-outline-primary">Logout</a>
+
+            </div>
+
+        </div>
+    </nav>
+</div>
+{% block content %}
+
+<!-- 🔹 MAIN CONTENT -->
+<div class="container mt-5">
+
+    <div class="dashboard-header">
+        <h2>Welcome, {{ hostel.name }}</h2>
+        <p class="text-muted mb-0">Manage your hostel operations efficiently.</p>
+    </div>
+
+    <!-- 🔹 SUMMARY COUNTS -->
+    <div class="row mb-4">
+
+        <div class="col-md-3 mb-3">
+            <div class="summary-card">
+                <i class="fas fa-door-open fa-2x text-primary"></i>
+                <h5 class="mt-3">Total Rooms</h5>
+                <h3 class="text-primary">{{ total_rooms }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="summary-card">
+                <i class="fas fa-bed fa-2x text-success"></i>
+                <h5 class="mt-3">Total Beds</h5>
+                <h3 class="text-success">{{ total_beds }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="summary-card">
+                <i class="fas fa-user-times fa-2x text-danger"></i>
+                <h5 class="mt-3">Occupied Beds</h5>
+                <h3 class="text-danger">{{ occupied_beds }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="summary-card">
+                <i class="fas fa-rupee-sign fa-2x text-warning"></i>
+                <h5 class="mt-3">Total Revenue</h5>
+                <h3 class="text-warning">₹{{ total_revenue }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 🔹 FEATURE CARDS -->
+    <div class="row">
+
+        <!-- Reservations -->
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm">
+                <img src="/static/img/reservation.jpg" class="card-img-top">
+                <div class="card-body text-center">
+                    <h5 class="card-title">View Reservations</h5>
+                    <a href="{% url 'hostel_view_bookings' %}" class="btn btn-primary">
+                        Go
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vacated Hostelers -->
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm">
+                <img src="/static/img/manage_cook.jpg" class="card-img-top">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Vacated Hostelers</h5>
+                    <a href="{% url 'view_vacated_hostelers' %}" class="btn btn-success">
+                        View
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="col-md-4 mb-4">
+            <div class="card p-3 border-0 shadow-sm">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5><i class="fas fa-bell"></i> Notifications</h5>
+                    <a href="{% url 'Hostel_view_notifications' %}" 
+                       class="btn btn-sm btn-outline-primary">
+                        View All
+                    </a>
+                </div>
+
+                <div class="notification-box mt-3">
+                    {% for notification in notifications|slice:":3" %}
+                        <div class="alert {% if not notification.is_read %}alert-warning{% else %}alert-light{% endif %} border mb-2">
+                            {{ notification.message }}
+                            <br>
+                            <small class="text-muted">
+                                {{ notification.created_at|date:"d M Y, h:i A" }}
+                            </small>
+                        </div>
+                    {% empty %}
+                        <p class="text-muted">No notifications available.</p>
+                    {% endfor %}
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}
+
+<script src="/static/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+{% extends 'hostelindex.html' %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="card shadow-sm p-4">
+        <h3 class="mb-4">Update Profile</h3>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- 🔹 CURRENT IMAGE -->
+            <div class="mb-4 text-center">
+                <label class="form-label fw-bold">Current Image</label><br>
+
+                {% if hostel.image %}
+                    <img src="{{ hostel.image.url }}" 
+                         class="img-fluid rounded shadow-sm"
+                         style="max-height:200px; object-fit:cover;">
+                {% else %}
+                    <p class="text-muted">No image uploaded</p>
+                {% endif %}
+            </div>
+
+            <!-- 🔹 IMAGE PREVIEW -->
+            <div class="mb-4 text-center">
+                <label class="form-label fw-bold">New Image Preview</label><br>
+                <img id="previewImage" 
+                     src="#" 
+                     class="img-fluid rounded shadow-sm d-none"
+                     style="max-height:200px; object-fit:cover;">
+            </div>
+
+            <div class="mb-3">
+                <label>Name</label>
+                <input type="text" name="name" 
+                       class="form-control" 
+                       value="{{ hostel.name }}">
+            </div>
+
+            <div class="mb-3">
+                <label>Location</label>
+                <input type="text" name="location" 
+                       class="form-control" 
+                       value="{{ hostel.location }}">
+            </div>
+
+            <div class="mb-3">
+                <label>Owner Name</label>
+                <input type="text" name="owner_name" 
+                       class="form-control" 
+                       value="{{ hostel.owner_name }}">
+            </div>
+
+            <div class="mb-3">
+                <label>Contact</label>
+                <input type="text" name="contact_number" 
+                       class="form-control" 
+                       value="{{ hostel.contact_number }}">
+            </div>
+
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="email" name="email" 
+                       class="form-control" 
+                       value="{{ hostel.email }}">
+            </div>
+
+            <div class="mb-3">
+                <label>Description</label>
+                <textarea name="description" 
+                          class="form-control">{{ hostel.description }}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label>Update Image</label>
+                <input type="file" name="image" 
+                       class="form-control"
+                       accept="image/*"
+                       onchange="previewFile(this)">
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Save Changes
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="window.history.back();">
+                Cancel
+            </button>
+
+        </form>
+    </div>
+</div>
+
+<!-- 🔹 IMAGE PREVIEW SCRIPT -->
+<script>
+function previewFile(input) {
+    const preview = document.getElementById('previewImage');
+    const file = input.files[0];
+    const reader = new FileReader();
+
+    reader.onloadend = function () {
+        preview.src = reader.result;
+        preview.classList.remove('d-none');
+    }
+
+    if (file) {
+        reader.readAsDataURL(file);
+    } else {
+        preview.src = "";
+        preview.classList.add('d-none');
+    }
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "adminindex.html" %}
+{% block content %}
+
+<div class="container py-5">
+
+    <h3 class="text-center mb-4">Visitor Records (All Hostels)</h3>
+
+    <!-- 🔹 Filter Section -->
+    <form method="GET" class="mb-4">
+        <div class="row justify-content-center">
+
+            <div class="col-md-4">
+                <select name="hostel" class="form-select">
+                    <option value="">All Hostels</option>
+
+                    {% for hostel in hostels %}
+                        <option value="{{ hostel.id }}"
+                            {% if selected_hostel == hostel.id|stringformat:"s" %}
+                                selected
+                            {% endif %}>
+                            {{ hostel.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">
+                    Filter
+                </button>
+            </div>
+
+        </div>
+    </form>
+
+    <!-- 🔹 Records Table -->
+    {% if records %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover text-center shadow-sm">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Hostel</th>
+                    <th>Month</th>
+                    <th>Year</th>
+                    <th>Total Visitors</th>
+                    <th>Notes</th>
+                    <th>Created At</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.hostel.name }}</td>
+                    <td>{{ record.month }}</td>
+                    <td>{{ record.year }}</td>
+                    <td>{{ record.total_visitors }}</td>
+                    <td>{{ record.notes }}</td>
+                    <td>{{ record.created_at|date:"d M Y" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    {% else %}
+        <p class="text-center">No visitor records found.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

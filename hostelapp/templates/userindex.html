@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>User Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+            background: #ffffff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .summary-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .summary-card h3 {
+            font-weight: bold;
+        }
+
+        .summary-card i {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .navbar {
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -8px;
+            background-color: red;
+            color: white;
+            font-size: 0.7rem;
+            padding: 3px 6px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔹 NAVBAR -->
+<div class="container-fluid bg-light">
+    <nav class="navbar navbar-expand-lg navbar-light p-3">
+        <a class="navbar-brand text-primary fw-bold" href="#">HM</a>
+
+        <div class="collapse navbar-collapse">
+            <div class="navbar-nav me-auto">
+                <a href="{% url 'userindex' %}" class="nav-link">Home</a>
+                <a href="{% url 'user_view_hostel' %}" class="nav-link">Hostels</a>
+                <a href="{% url 'user_booking_history' %}" class="nav-link">Bookings</a>
+                <a href="{% url 'view_my_complaints' %}" class="nav-link">Complaints</a>
+                <a href="{% url 'user_profile_manage' %}" class="nav-link">Profile</a>
+            </div>
+
+            <a href="{% url 'user_view_notifications' %}" class="btn btn-light position-relative me-3">
+                <i class="fas fa-bell"></i>
+                {% if unread_count > 0 %}
+                    <span class="notification-badge">{{ unread_count }}</span>
+                {% endif %}
+            </a>
+
+            <a href="{% url 'login' %}" class="btn btn-outline-primary">
+                Logout
+            </a>
+        </div>
+    </nav>
+</div>
+{% block content %}
+
+<!-- 🔹 MAIN CONTENT -->
+<div class="container mt-5">
+
+    <h2 class="mb-3">Welcome, {{ request.session.name }}</h2>
+    <p class="text-muted mb-4">Manage your bookings and hostel services easily.</p>
+
+    <!-- 🔹 SUMMARY CARDS -->
+    <div class="row mb-4">
+
+        <div class="col-md-4 mb-3">
+            <div class="card summary-card">
+                <i class="fas fa-bed text-primary"></i>
+                <h5>Active Booking</h5>
+                <h3 class="text-primary">
+                    {{ active_booking_count }}
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card summary-card">
+                <i class="fas fa-exclamation-circle text-warning"></i>
+                <h5>My Complaints</h5>
+                <h3 class="text-warning">
+                    {{ complaint_count }}
+                </h3>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card summary-card">
+                <i class="fas fa-bell text-danger"></i>
+                <h5>Notifications</h5>
+                <h3 class="text-danger">
+                    {{ unread_count }}
+                </h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 🔹 ACTION CARDS -->
+    <div class="row">
+
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img src="/static/img/Hostel_service.webp"
+                     class="card-img-top"
+                     style="height:200px; object-fit:cover;">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Explore Hostels</h5>
+                    <p class="text-muted">Browse and book available hostels.</p>
+                    <a href="{% url 'user_view_hostel' %}" class="btn btn-primary">
+                        View Hostels
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img src="/static/img/reservation.jpg"
+                     class="card-img-top"
+                     style="height:200px; object-fit:cover;">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Booking History</h5>
+                    <p class="text-muted">View your past and current bookings.</p>
+                    <a href="{% url 'user_booking_history' %}" class="btn btn-success">
+                        View Bookings
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img src="/static/img/compliant.webp"
+                     class="card-img-top"
+                     style="height:200px; object-fit:cover;">
+                <div class="card-body text-center">
+                    <h5 class="card-title">My Complaint</h5>
+                    <p class="text-muted">View and track your complaints.</p>
+                    <a href="{% url 'view_my_complaints' %}" class="btn btn-warning">
+                        View Complaints
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+{% endblock %}
+</div>
+
+<script src="/static/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

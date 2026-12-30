@@ -1,0 +1,93 @@
+{% extends "adminindex.html" %}
+{% block content %}
+
+<div class="container mt-5">
+
+    <!-- HEADER -->
+    <div class="dashboard-header mb-4">
+        <h2>Reports & Analytics</h2>
+        <p class="text-muted">System financial and operational overview</p>
+    </div>
+
+    <!-- HOSTEL FILTER -->
+    <div class="card shadow-sm p-4 mb-4">
+        <form method="GET">
+            <div class="row align-items-end">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Filter by Hostel</label>
+                    <select name="hostel" class="form-select">
+                        <option value="">All Hostels</option>
+                        {% for hostel in hostels %}
+                            <option value="{{ hostel.id }}"
+                                {% if hostel.id|stringformat:"s" == selected_hostel_id %}
+                                    selected
+                                {% endif %}
+                            >
+                                {{ hostel.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary w-100">
+                        Apply Filter
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="row">
+
+        <div class="col-md-3 mb-4">
+            <div class="summary-card text-center">
+                <i class="fas fa-rupee-sign text-success fa-2x"></i>
+                <h5 class="mt-3">Total Revenue</h5>
+                <h3 class="text-success">₹{{ total_revenue }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="summary-card text-center">
+                <i class="fas fa-calendar-alt text-primary fa-2x"></i>
+                <h5 class="mt-3">Monthly Revenue</h5>
+                <h3 class="text-primary">₹{{ monthly_revenue }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="summary-card text-center">
+                <i class="fas fa-bed text-warning fa-2x"></i>
+                <h5 class="mt-3">Total Bookings</h5>
+                <h3 class="text-warning">{{ total_bookings }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="summary-card text-center">
+                <i class="fas fa-exclamation-circle text-danger fa-2x"></i>
+                <h5 class="mt-3">Total Complaints</h5>
+                <h3 class="text-danger">{{ total_complaints }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+.summary-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: 0.3s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+}
+</style>
+
+{% endblock %}

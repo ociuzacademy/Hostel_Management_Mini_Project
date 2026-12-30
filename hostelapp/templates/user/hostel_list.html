@@ -1,0 +1,186 @@
+{% extends 'userindex.html' %}
+{% block content %}
+
+<style>
+    .hostel-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hostel-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    /* Perfect square image */
+    .square-img {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+    .search-box {
+        border-radius: 50px;
+        padding-left: 20px;
+    }
+
+    .price-badge {
+        background: #0d6efd;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 14px;
+    }
+
+    .section-title {
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .star {
+        font-size: 16px;
+        margin-right: 2px;
+    }
+</style>
+
+<div class="container py-5">
+
+    <!-- 🔹 Header Section -->
+    <div class="text-center mb-4">
+        <h1 class="section-title">Find Your Perfect Hostel</h1>
+        <p class="text-muted">Search, compare and book the best hostels near you</p>
+    </div>
+
+    <!-- 🔹 Search Section -->
+<!-- 🔹 Search Section -->
+<div class="row justify-content-center mb-4 mt-4">
+    <div class="col-md-8">
+        <div class="input-group shadow">
+
+            <input type="text" id="searchInput"
+                   class="form-control search-box"
+                   placeholder="Search by hostel name or location..."
+                   onkeyup="filterHostels()">
+
+            <button class="btn btn-primary px-4">
+                Search
+            </button>
+
+            <!-- Added margin-start for spacing -->
+            <button class="btn btn-outline-success px-4 ms-2"
+                    onclick="findNearby()">
+                Nearby
+            </button>
+
+        </div>
+    </div>
+</div>
+
+
+    <!-- 🔹 Hostel Cards -->
+    {% if hostels %}
+    <div class="row g-4" id="hostelContainer">
+
+        {% for hostel in hostels %}
+        <div class="col-lg-4 col-md-6 hostel-card"
+             data-name="{{ hostel.name|lower }}"
+             data-location="{{ hostel.location|lower }}">
+
+            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+
+    <!-- Image -->
+    <img src="{{ hostel.image.url }}"
+         class="square-img">
+
+    <div class="card-body">
+
+
+                    <!-- Hostel Name -->
+                    <h5 class="card-title mb-1">{{ hostel.name }}</h5>
+
+                    <!-- ⭐ Star Rating -->
+                    <div class="mb-2">
+                        {% for i in "12345" %}
+                            {% if forloop.counter <= hostel.avg_rating %}
+                                <span class="star" style="color: gold;">&#9733;</span>
+                            {% else %}
+                                <span class="star" style="color: #ccc;">&#9733;</span>
+                            {% endif %}
+                        {% endfor %}
+                        <small class="text-muted">({{ hostel.avg_rating }} / 5)</small>
+                    </div>
+
+                    <!-- Location -->
+                    <p class="text-muted mb-1">
+                        📍 {{ hostel.location }}
+                    </p>
+
+                    <!-- Room Types -->
+                    <p class="small mb-2">
+                        <strong>Room Types:</strong> {{ hostel.room_types }}
+                    </p>
+
+                    <!-- Price -->
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span class="price-badge">₹{{ hostel.price_per_night }}/night</span>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex justify-content-between mt-3">
+                        <a href="{% url 'hostel_details' %}?id={{ hostel.id }}"
+                           class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                            View Details
+                        </a>
+
+                        <a href="{% url 'user_hostel_feedback' %}?id={{ hostel.id }}"
+                           class="btn btn-warning btn-sm rounded-pill px-3">
+                            Rate & Review
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+    {% else %}
+        <div class="text-center">
+            <h5>No hostels available right now.</h5>
+        </div>
+    {% endif %}
+
+</div>
+
+<!-- 🔹 JavaScript -->
+<script>
+function filterHostels() {
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let cards = document.getElementsByClassName("hostel-card");
+
+    for (let i = 0; i < cards.length; i++) {
+        let name = cards[i].getAttribute("data-name");
+        let location = cards[i].getAttribute("data-location");
+
+        if (name.includes(input) || location.includes(input)) {
+            cards[i].style.display = "block";
+        } else {
+            cards[i].style.display = "none";
+        }
+    }
+}
+
+function findNearby() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+            alert("Location detected! Now search using your city name.");
+        });
+    } else {
+        alert("Geolocation not supported.");
+    }
+}
+</script>
+
+{% endblock %}

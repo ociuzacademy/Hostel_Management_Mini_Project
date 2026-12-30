@@ -1,0 +1,105 @@
+{% extends 'userindex.html' %}
+{% block content %}
+
+<style>
+    .details-card {
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    .hostel-img {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        border-radius: 15px;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: #555;
+    }
+
+    .price-box {
+        background: #0d6efd;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 25px;
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .section-title {
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+    .hostel-img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border: 5px solid #f8f9fa;
+}
+
+</style>
+
+<div class="container py-5">
+
+    <a href="javascript:history.back()" class="btn btn-secondary mb-4">Go Back</a>
+
+    <div class="card shadow-lg border-0 details-card p-4">
+
+        <!-- Hostel Name -->
+        <div class="text-center mb-4">
+            <h2 class="section-title">{{ hostel.name }}</h2>
+        </div>
+
+        <!-- Hostel Image -->
+        <div class="text-center mb-4">
+    <img src="{{ hostel.image.url }}"
+         alt="{{ hostel.name }}"
+         class="rounded-circle hostel-img shadow">
+</div>
+
+
+        <!-- Price Highlight -->
+        <div class="text-center mb-4">
+            <span class="price-box"> Price : ₹ {{ hostel.price_per_night }} / Night</span><br><br>
+            <!-- <span class="text-muted ms-2">Room Type: {{ hostel.room_types }}</span><br><br> -->
+            <span class="text-muted ms-2">Ratings: ⭐ {{ hostel.rating|default:"N/A" }}</span>
+        </div>
+
+        <!-- Hostel Information -->
+        <div class="row mt-4">
+
+            <div class="col-md-6 mb-3">
+                <p><span class="info-label">📍 Location:</span> {{ hostel.location }}</p>
+                <p><span class="info-label">🛏 Room Types:</span> {{ hostel.room_types }}</p>
+                <p><span class="info-label">🏢 Facilities:</span> {{ hostel.facilities }}</p>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <p><span class="info-label">👤 Owner:</span> {{ hostel.owner_name }}</p>
+                <p><span class="info-label">📞 Contact:</span> {{ hostel.contact_number }}</p>
+                <p><span class="info-label">✉ Email:</span> {{ hostel.email }}</p>
+            </div>
+
+        </div>
+
+        <!-- Description -->
+        <div class="mt-4">
+            <h5 class="info-label">About Hostel</h5>
+            <p class="text-muted">{{ hostel.description }}</p>
+        </div>
+
+        <!-- Book Button -->
+        <div class="text-center mt-4">
+    <a href="{% url 'view_available_rooms' hostel.id %}"
+       class="btn btn-success btn-lg px-5 rounded-pill">
+        View Rooms
+    </a>
+</div>
+
+    </div>
+
+</div>
+
+{% endblock %}

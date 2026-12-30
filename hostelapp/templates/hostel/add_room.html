@@ -1,0 +1,71 @@
+{% extends 'hostelindex.html' %}
+{% block content %}
+
+<div class="container position-relative" style="margin-top: 3rem;">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="bg-light rounded p-4 shadow">
+
+                <a href="javascript:history.back()" class="btn btn-secondary mb-3">
+                    Go Back
+                </a>
+
+                <h3 class="mb-4 text-center fw-bold">Add Room</h3>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <!-- Room Number -->
+                    <div class="mb-3">
+                        <label class="form-label">Room Number</label>
+                        <input type="text"
+                               name="room_number"
+                               class="form-control"
+                               required>
+                    </div>
+
+                    <!-- Room Type -->
+                    <div class="mb-3">
+                        <label class="form-label">Room Type</label>
+                        <select name="room_type"
+                                class="form-select"
+                                required>
+                            <option value="">Select Room Type</option>
+                            {% for type in room_types %}
+                                <option value="{{ type }}">{{ type }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Capacity -->
+                    <div class="mb-3">
+                        <label class="form-label">Room Capacity</label>
+                        <input type="number"
+                               name="capacity"
+                               class="form-control"
+                               min="1"
+                               required>
+                    </div>
+
+                    <!-- Info -->
+                    <div class="alert alert-info">
+                        Available beds will be automatically set equal to capacity.
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit"
+                                class="btn btn-primary px-4">
+                            Add Room
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

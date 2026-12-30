@@ -1,0 +1,67 @@
+{% extends "hostelindex.html" %}
+{% block content %}
+
+<div class="container py-5">
+
+    <h3 class="text-center mb-4">Student Complaints</h3>
+
+    {% if complaints %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover text-center">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Student</th>
+                    <th>Subject</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for complaint in complaints %}
+                <tr>
+                    <td>{{ complaint.user.name }}</td>
+                    <td>{{ complaint.subject }}</td>
+                    <td>{{ complaint.message }}</td>
+
+                    <td>
+                        {% if complaint.status == "Resolved" %}
+                            <span class="badge bg-success">
+                                Resolved
+                            </span>
+                        {% else %}
+                            <span class="badge bg-warning">
+                                Pending
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ complaint.created_at|date:"d M Y" }}</td>
+
+                    <td>
+                        {% if complaint.status == "Pending" %}
+                            <a href="{% url 'resolve_complaint' complaint.id %}"
+                               class="btn btn-sm btn-primary">
+                                Resolve
+                            </a>
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+    {% else %}
+        <p class="text-center">No complaints available.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

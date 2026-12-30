@@ -1,0 +1,61 @@
+{% extends "userindex.html" %}
+{% block content %}
+
+<div class="container py-5">
+
+    <h3 class="text-center mb-4">My Complaints</h3>
+
+    {% if complaints %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover text-center">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Subject</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Response</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for complaint in complaints %}
+                <tr>
+                    <td>{{ complaint.subject }}</td>
+                    <td>{{ complaint.message }}</td>
+
+                    <td>
+                        {% if complaint.status == "Resolved" %}
+                            <span class="badge bg-success">
+                                Resolved
+                            </span>
+                        {% else %}
+                            <span class="badge bg-warning">
+                                Pending
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if complaint.response %}
+                            {{ complaint.response }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+
+                    <td>{{ complaint.created_at|date:"d M Y" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+    {% else %}
+        <p class="text-center">No complaints submitted yet.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}
